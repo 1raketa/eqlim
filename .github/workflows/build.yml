@@ -1,0 +1,32 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      RUSTFLAGS: "-C target-feature=+crt-static"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: dtolnay/rust-toolchain@stable
+      - name: find project
+        shell: bash
+        run: |
+          f=$(find . -path '*/app/tauri.conf.json' | head -1)
+          if [ -z "$f" ]; then echo "app/tauri.conf.json not found"; exit 1; fi
+          echo "DIR=$(dirname "$(dirname "$f")")" >> "$GITHUB_ENV"
+      - run: npm install
+        working-directory: ${{ env.DIR }}/gui
+      - run: npx --yes "@tauri-apps/cli@2" build --no-bundle
+        working-directory: ${{ env.DIR }}/app
+      - name: pack
+        shell: pwsh
+        working-directory: ${{ env.DIR }}
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          Copy-Item target/release/app.exe out/eqlim.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: eqlim-windows, path: "${{ env.DIR }}/out" }
+      - run: cargo test -p dsp
+        working-directory: ${{ env.DIR }}
