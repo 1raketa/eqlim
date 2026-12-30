@@ -23,8 +23,8 @@ A free, open-source system-wide equalizer and limiter for Windows. Everything yo
 | Light | Pink |
 |:---:|:---:|
 | <img src=".github/assets/light.png" alt="eqlim, light theme"> | <img src=".github/assets/pink.png" alt="eqlim, pink theme"> |
-| **Ocean** | **Also included** |
-| <img src=".github/assets/ocean.png" alt="eqlim, ocean theme"> | Dark and Neon themes |
+| **Ocean** | **Dark** |
+| <img src=".github/assets/ocean.png" alt="eqlim, ocean theme"> | <img src=".github/assets/dark.png" alt="eqlim, dark theme"> |
 
 ## Contents
 
