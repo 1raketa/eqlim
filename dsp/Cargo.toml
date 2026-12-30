@@ -1,0 +1,7 @@
+[package]
+name = "dsp"
+version = "0.1.0"
+edition = "2021"
+
+# Ни одной зависимости: крейт без изменений собирается под wasm32.
+[dependencies]
