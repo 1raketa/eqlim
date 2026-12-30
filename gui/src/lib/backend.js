@@ -21,6 +21,9 @@ export const backend = {
   setVolume(level) { call('set_volume', { level }); },
   setMute(muted) { call('set_mute', { muted }); },
   onVolume(cb) { return isTauri ? listen('volume', (e) => cb(e.payload)) : Promise.resolve(); },
+  installCable() { call('install_cable'); },
+  async shouldAskAutostart() { return isTauri ? invoke('should_ask_autostart').catch(() => false) : false; },
+  setAutostart(enabled) { call('set_autostart', { enabled }); },
   openCableSite() { call('open_cable_site'); },
   onState(cb) { return isTauri ? listen('state', (e) => cb(e.payload)) : Promise.resolve(); },
 

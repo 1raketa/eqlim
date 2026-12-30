@@ -3,7 +3,7 @@
 //!
 //! Потоки cpal не Send, поэтому всё (и смена устройств) живёт в одном служебном потоке.
 
-use crate::win;
+use crate::{system, win};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{Device, SampleFormat, Stream};
 use dsp::atomic::AtomicF32;
@@ -30,6 +30,7 @@ pub enum Cmd {
     /// Ползунок в приложении двигает ползунок Windows.
     Volume(f32),
     Mute(bool),
+    InstallCable,
     /// Вернуть устройство Windows и сообщить, что готово.
     Quit(Sender<()>),
 }
@@ -52,6 +53,9 @@ struct StateDto {
     output: String,
     error: String,
     needs_cable: bool,
+    /// Установщик VB-CABLE запущен: до перезагрузки кабель не трогаем.
+    installing: bool,
+    install_error: String,
 }
 
 #[derive(Serialize, Clone)]
@@ -296,7 +300,10 @@ impl Service {
             .map(|(id, name)| DeviceDto { id: id.clone(), name: name.clone() })
             .collect();
         let cable = list.iter().find(|(_, n)| is_cable(n) && n.contains("CABLE Input"));
-        self.state.needs_cable = cable.is_none();
+        self.state.needs_cable = cable.is_none() || self.state.installing;
+        if self.state.installing {
+            return;
+        }
         let Some((cable_id, _)) = cable else {
             self.state.error = "VB-Cable not found".into();
             return;
@@ -333,6 +340,21 @@ impl Service {
                 self.state.error = e;
                 restore();
             }
+        }
+    }
+
+    fn install_cable(&mut self) {
+        // Установщик может сделать кабель устройством по умолчанию: запоминаем нынешнее заранее.
+        let list = win::outputs();
+        if let Some(id) = win::default_output(0).filter(|d| list.iter().any(|(i, n)| i == d && !is_cable(n))) {
+            let _ = write_saved(&id);
+        }
+        match system::install_cable() {
+            Ok(()) => {
+                self.state.installing = true;
+                self.state.install_error.clear();
+            }
+            Err(e) => self.state.install_error = e,
         }
     }
 
@@ -381,6 +403,7 @@ pub fn spawn(app: AppHandle, params: Arc<SharedParams>) -> Sender<Cmd> {
                         v.set_mute(muted);
                     }
                 }
+                Ok(Cmd::InstallCable) => service.install_cable(),
                 Ok(Cmd::Quit(done)) => {
                     service.running = None;
                     restore();

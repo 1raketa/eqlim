@@ -43,17 +43,25 @@ A free, open-source system-wide equalizer and limiter for Windows. Everything yo
 - Volume slider and mute, synced with the Windows volume
 - Output device selection
 - Five color themes
-- Runs in the system tray
+- Runs in the system tray, optional start with Windows
 
 ## Install
 
-1. Install [VB-Cable](https://vb-audio.com/Cable/): unzip it, run `VBCABLE_Setup_x64.exe` as administrator and **restart your PC**.
-2. Download `eqlim.exe` from the **Releases** page of this repository.
-3. Run it. eqlim switches Windows to the cable and plays the processed sound on your speakers or headphones.
+Windows 10 or 11, 64-bit.
 
-VB-Cable is a separate donationware product by VB-Audio and is not part of eqlim.
+1. Download `eqlim.exe` from the **Releases** page of this repository and run it. It is portable: there is nothing to install for eqlim itself.
+2. If VB-CABLE is missing, click **Install VB-Cable**, confirm the administrator prompt and click **Install Driver**.
+3. **Restart your PC** and open eqlim again.
 
-After installing VB-Cable, check that Windows did not change your default microphone to `CABLE Output`.
+eqlim asks once whether to start with Windows. You can change that any time with **Start with Windows** in the tray menu.
+
+After installing VB-CABLE, check that Windows did not change your default microphone to `CABLE Output`.
+
+### About VB-CABLE
+
+eqlim uses [VB-CABLE](https://www.vb-cable.com), a virtual audio driver by VB-Audio. The official package is included unmodified. VB-CABLE is donationware and all participations are welcome. It is a separate product and is not covered by the eqlim license. Organizations may need to buy [VB-Audio licenses](https://vb-audio.com/Services/licensing.htm).
+
+To remove it, download the package from the VB-Audio website, run `VBCABLE_Setup_x64.exe` as administrator, click **Remove Driver** and restart your PC.
 
 ## Usage
 
