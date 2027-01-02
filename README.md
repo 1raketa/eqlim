@@ -16,7 +16,7 @@
   <a href="#troubleshooting"><b>Troubleshooting</b></a>
 </p>
 
-A free, open-source system-wide equalizer and limiter for Windows. Everything you hear goes through it: music, games, videos.
+A free, portable, open-source system-wide equalizer and limiter-compressor for Windows. Everything you hear goes through it: music, games, videos.
 
 ## Showcase
 
@@ -27,8 +27,8 @@ A free, open-source system-wide equalizer and limiter for Windows. Everything yo
 | <img src=".github/assets/ocean.png" alt="eqlim, ocean theme"> | <img src=".github/assets/dark.png" alt="eqlim, dark theme"> |
 | **Black** | **White** |
 | <img src=".github/assets/black.png" alt="eqlim, black theme"> | <img src=".github/assets/white.png" alt="eqlim, white theme"> |
-| **Neon** | |
-| <img src=".github/assets/neon.png" alt="eqlim, neon theme"> | |
+| **Neon** | **Amber** |
+| <img src=".github/assets/neon.png" alt="eqlim, neon theme"> | <img src=".github/assets/amber.png" alt="eqlim, amber theme"> |
 
 ## Contents
 
@@ -42,11 +42,11 @@ A free, open-source system-wide equalizer and limiter for Windows. Everything yo
 ## Features
 
 - Parametric EQ with up to 20 bands: peak, low shelf, high shelf
-- Limiter with threshold, ceiling, release (manual or auto) and a gain reduction meter
+- Limiter-compressor with threshold, ceiling, release (manual or auto) and a gain reduction meter
 - Live spectrum analyzer
 - Volume slider and mute, synced with the Windows volume
 - Output device selection
-- Seven color themes
+- Eight color themes
 - Runs in the system tray, optional start with Windows
 
 ## Install

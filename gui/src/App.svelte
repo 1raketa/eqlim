@@ -17,6 +17,7 @@
     ['ocean', 'Ocean', '#22b8e0', '#0b1520'], ['neon', 'Neon', '#3ddc62', '#0c0d0c'],
     ['pink', 'Pink', '#e0487e', '#fbf0f3'],
     ['mono', 'Black', '#ffffff', '#000000'], ['mono-light', 'White', '#000000', '#ffffff'],
+    ['amber', 'Amber', '#d96c0b', '#fbf4e8'],
   ];
   let theme = $state(localStorage.getItem('eqlim-theme') ?? 'light');
   $effect(() => {

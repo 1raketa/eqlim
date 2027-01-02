@@ -38,6 +38,11 @@
 /* цветные эмодзи и красный текст ошибки тоже переводим в ч/б */
 :root[data-theme^="mono"] .mute { filter: grayscale(1); }
 :root[data-theme^="mono"] .err { color: var(--text); }
+:root[data-theme="amber"] {
+  --bg: #fbf4e8; --card: rgba(255,253,248,.88); --card-line: #fffdf8; --surface: #fffdf8; --track: #f3e6d0;
+  --line: #eddfc6; --zero: #d6c09a; --text: #33240f; --muted: #96805c;
+  --accent: #d96c0b; --accent2: #f5b301; --accent-soft: rgba(217,108,11,.14);
+}
 * { box-sizing: border-box; }
 html, body, #app { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: 13px/1.4 Inter, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; user-select: none; overflow: hidden; }
