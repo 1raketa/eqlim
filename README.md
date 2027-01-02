@@ -25,6 +25,10 @@ A free, open-source system-wide equalizer and limiter for Windows. Everything yo
 | <img src=".github/assets/light.png" alt="eqlim, light theme"> | <img src=".github/assets/pink.png" alt="eqlim, pink theme"> |
 | **Ocean** | **Dark** |
 | <img src=".github/assets/ocean.png" alt="eqlim, ocean theme"> | <img src=".github/assets/dark.png" alt="eqlim, dark theme"> |
+| **Black** | **White** |
+| <img src=".github/assets/black.png" alt="eqlim, black theme"> | <img src=".github/assets/white.png" alt="eqlim, white theme"> |
+| **Neon** | |
+| <img src=".github/assets/neon.png" alt="eqlim, neon theme"> | |
 
 ## Contents
 
@@ -42,7 +46,7 @@ A free, open-source system-wide equalizer and limiter for Windows. Everything yo
 - Live spectrum analyzer
 - Volume slider and mute, synced with the Windows volume
 - Output device selection
-- Five color themes
+- Seven color themes
 - Runs in the system tray, optional start with Windows
 
 ## Install
