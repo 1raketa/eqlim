@@ -25,6 +25,19 @@
   --line: #f0dbe1; --zero: #dcbcc6; --text: #32202a; --muted: #a07f8b;
   --accent: #e0487e; --accent2: #ff9f6b; --accent-soft: rgba(224,72,126,.14);
 }
+:root[data-theme="mono"] {
+  --bg: #000000; --card: #000000; --card-line: #333333; --surface: #000000; --track: #222222;
+  --line: #2b2b2b; --zero: #666666; --text: #ffffff; --muted: #999999;
+  --accent: #ffffff; --accent2: #777777; --accent-soft: rgba(255,255,255,.14); --on-accent: #000000; --shadow: none; color-scheme: dark;
+}
+:root[data-theme="mono-light"] {
+  --bg: #ffffff; --card: #ffffff; --card-line: #d4d4d4; --surface: #ffffff; --track: #e8e8e8;
+  --line: #e0e0e0; --zero: #999999; --text: #000000; --muted: #666666;
+  --accent: #000000; --accent2: #888888; --accent-soft: rgba(0,0,0,.10); --on-accent: #ffffff; --shadow: none; color-scheme: light;
+}
+/* цветные эмодзи и красный текст ошибки тоже переводим в ч/б */
+:root[data-theme^="mono"] .mute { filter: grayscale(1); }
+:root[data-theme^="mono"] .err { color: var(--text); }
 * { box-sizing: border-box; }
 html, body, #app { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: 13px/1.4 Inter, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; user-select: none; overflow: hidden; }

@@ -16,6 +16,7 @@
     ['light', 'Light', '#6d4aff', '#f4f3f1'], ['dark', 'Dark', '#8d72ff', '#131217'],
     ['ocean', 'Ocean', '#22b8e0', '#0b1520'], ['neon', 'Neon', '#3ddc62', '#0c0d0c'],
     ['pink', 'Pink', '#e0487e', '#fbf0f3'],
+    ['mono', 'Black', '#ffffff', '#000000'], ['mono-light', 'White', '#000000', '#ffffff'],
   ];
   let theme = $state(localStorage.getItem('eqlim-theme') ?? 'light');
   $effect(() => {
@@ -123,7 +124,7 @@
   .logo { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 15px; letter-spacing: .2px; }
   .logo i { width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, var(--accent2), var(--accent)); }
   .pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 14px; color: var(--muted); }
-  .pill.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pill.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
   main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 230px; gap: 12px; transition: all .25s; }
   .card { background: var(--card); backdrop-filter: blur(18px) saturate(1.2); border: 1px solid var(--card-line); border-radius: 16px; box-shadow: var(--shadow); min-height: 0; overflow: hidden; }
 </style>

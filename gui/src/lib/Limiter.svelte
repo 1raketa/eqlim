@@ -64,6 +64,6 @@
   .scale span:first-child { transform: none; } .scale span:last-child { transform: translateY(-100%); }
   .row { display: flex; align-items: center; gap: 8px; color: var(--muted); margin-top: 4px; } .row span { flex: 1; } .row b { color: var(--text); font-variant-numeric: tabular-nums; }
   .auto { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 9px; font-size: 11px; color: var(--muted); }
-  .auto.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .auto.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
   input[type=range] { width: 100%; accent-color: var(--accent); margin: 0 0 6px; } input:disabled { opacity: .35; }
 </style>

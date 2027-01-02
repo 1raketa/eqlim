@@ -16,7 +16,7 @@
   <a href="#troubleshooting"><b>Troubleshooting</b></a>
 </p>
 
-A free, portable, open-source system-wide equalizer and limiter-compressor for Windows. Everything you hear goes through it: music, games, videos.
+A free, open-source system-wide equalizer and limiter for Windows. Everything you hear goes through it: music, games, videos.
 
 ## Showcase
 
